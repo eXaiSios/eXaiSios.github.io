@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Project Article — CHARALAMPOS SIDIROPOULOS</title>
+<title>Project Article — Charalampos Sidiropoulos</title>
+<meta name="description" content="Project write-up by Charalampos Sidiropoulos, Computer Science student at the University of Crete.">
+<meta name="robots" content="index, follow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -361,7 +363,9 @@
         return;
       }
 
-      document.title = item.title + ' — CHARALAMPOS SIDIROPOULOS';
+      document.title = item.title + ' — Charalampos Sidiropoulos';
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if(metaDesc && item.summary) metaDesc.setAttribute('content', item.summary);
       metaEl.textContent = `PROJECT ARTICLE // ${item.date || ''}`;
       titleEl.textContent = item.title;
       summaryEl.textContent = item.summary || '';
