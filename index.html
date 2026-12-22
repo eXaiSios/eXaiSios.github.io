@@ -795,6 +795,31 @@
       })
       .catch(() => renderGrid(DEFAULT_PROJECTS));
   })();
+
+  // ---------- clean URL smooth scroll (no #hash in address bar) ----------
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const id = link.getAttribute('href');
+      const target = id && id.length > 1 ? document.querySelector(id) : null;
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+        if(window.location.hash){
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+    });
+  });
+
+  if(window.location.hash){
+    const initialTarget = document.querySelector(window.location.hash);
+    if(initialTarget){
+      setTimeout(() => {
+        initialTarget.scrollIntoView({ behavior: 'smooth' });
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }, 50);
+    }
+  }
 </script>
 
 </body>
