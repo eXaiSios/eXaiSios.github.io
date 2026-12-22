@@ -1,0 +1,43 @@
+backend:
+  name: github
+  repo: eXaiSios/eXaiSios.github.io
+  branch: main
+
+media_folder: "media"
+public_folder: "/media"
+
+collections:
+  - name: "projects_data"
+    label: "Projects"
+    files:
+      - name: "projects"
+        label: "Project Articles"
+        file: "projects.json"
+        fields:
+          - name: "projects"
+            label: "Articles"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.date}})"
+            fields:
+              - { name: "id", label: "ID (slug)", widget: "string", hint: "Unique URL id, e.g. packet-sniffer" }
+              - { name: "title", label: "Title", widget: "string" }
+              - { name: "date", label: "Date", widget: "string", hint: "e.g. 2026-12" }
+              - { name: "tags", label: "Tags", widget: "list", required: false, default: ["Project"], field: { name: "tag", label: "Tag", widget: "string" } }
+              - { name: "summary", label: "Short Summary", widget: "string" }
+              - { name: "cover_image", label: "Cover Photo", widget: "image", required: false }
+              - name: "photos"
+                label: "Photo Gallery"
+                widget: "list"
+                required: false
+                field: { name: "image", label: "Photo", widget: "image" }
+              - { name: "video_url", label: "Video URL (YouTube / Vimeo / MP4)", widget: "string", required: false }
+              - { name: "video_file", label: "Upload Video File", widget: "file", required: false }
+              - name: "links"
+                label: "Social / Project Buttons"
+                widget: "list"
+                required: false
+                summary: "{{fields.label}} — {{fields.url}}"
+                fields:
+                  - { name: "label", label: "Button Label", widget: "string", hint: "e.g. GitHub, Live Demo, YouTube, LinkedIn, Instagram" }
+                  - { name: "url", label: "URL", widget: "string" }
+              - { name: "content", label: "Full Article (Markdown)", widget: "markdown" }

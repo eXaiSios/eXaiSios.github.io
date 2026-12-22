@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Article — CHARALAMPOS SIDIROPOULOS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0b0b0c;
+    --paper:#ece8de;
+    --orange:#ff4b1f;
+    --blue:#2440ff;
+    --grey:#5a5a57;
+    --line: rgba(236,232,222,0.14);
+    --line-strong: rgba(236,232,222,0.4);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:'JetBrains Mono', monospace;
+    font-size:15px;
+    line-height:1.65;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+  }
+  a{ color:inherit; text-decoration:none; }
+  .blueprint{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:64px 64px;
+    opacity:0.5;
+  }
+  header{
+    position:sticky; top:0; z-index:50;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 28px;
+    border-bottom:1px solid var(--line-strong);
+    background:rgba(11,11,12,0.86);
+    backdrop-filter:blur(6px);
+  }
+  header .mark{
+    font-family:'Archivo Black', sans-serif;
+    font-size:20px;
+    letter-spacing:-0.02em;
+  }
+  header .mark span{ color:var(--orange); }
+  .back-link{
+    font-size:12px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--orange);
+    border:1px solid var(--line-strong);
+    padding:8px 14px;
+    transition:border-color .15s ease, color .15s ease;
+  }
+  .back-link:hover{ border-color:var(--orange); color:var(--paper); }
+
+  main{
+    position:relative; z-index:1;
+    flex:1;
+    width:min(900px, 100%);
+    margin:0 auto;
+    padding:64px 28px 96px;
+  }
+  .article-meta{
+    font-size:12px;
+    color:var(--orange);
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    margin-bottom:14px;
+  }
+  h1{
+    font-family:'Archivo Black', sans-serif;
+    font-size:clamp(34px, 6vw, 68px);
+    text-transform:uppercase;
+    line-height:0.95;
+    margin-bottom:22px;
+  }
+  .article-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:24px;
+  }
+  .tag-pill{
+    border:1px solid var(--line-strong);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+    padding:5px 10px;
+    color:var(--paper);
+  }
+  .article-summary{
+    font-size:16px;
+    color:#c9c5b8;
+    border-left:2px solid var(--blue);
+    padding-left:16px;
+    margin-bottom:28px;
+  }
+  .article-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    margin-bottom:34px;
+  }
+  .social-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    border:1px solid var(--orange);
+    background:rgba(255,75,31,0.08);
+    color:var(--paper);
+    padding:10px 16px;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    transition:background .15s ease, color .15s ease;
+  }
+  .social-btn:hover{
+    background:var(--orange);
+    color:var(--bg);
+  }
+
+  .cover-wrap{
+    margin-bottom:34px;
+    border:1px solid var(--line-strong);
+    overflow:hidden;
+  }
+  .cover-wrap img{
+    width:100%;
+    max-height:480px;
+    object-fit:cover;
+    display:block;
+  }
+
+  .video-wrap{
+    margin:30px 0;
+    border:1px solid var(--line-strong);
+    background:#000;
+  }
+  .video-wrap iframe{
+    width:100%;
+    aspect-ratio:16 / 9;
+    border:0;
+    display:block;
+  }
+  .video-wrap video{
+    width:100%;
+    max-height:520px;
+    display:block;
+  }
+
+  .article-body{
+    border-top:1px solid var(--line-strong);
+    padding-top:34px;
+  }
+  .article-body h2, .article-body h3{
+    font-family:'Archivo Black', sans-serif;
+    text-transform:uppercase;
+    margin:28px 0 12px;
+    line-height:1.15;
+  }
+  .article-body h2{ font-size:26px; color:var(--paper); }
+  .article-body h3{ font-size:20px; color:var(--orange); }
+  .article-body p{
+    color:#d6d2c5;
+    margin-bottom:18px;
+    line-height:1.75;
+  }
+  .article-body ul{
+    margin:0 0 18px 22px;
+    color:#d6d2c5;
+  }
+  .article-body li{ margin-bottom:6px; }
+  .article-body code{
+    background:rgba(236,232,222,0.08);
+    padding:2px 6px;
+    font-size:13px;
+    color:var(--orange);
+  }
+  .article-body pre{
+    background:#121214;
+    border:1px solid var(--line-strong);
+    padding:16px;
+    overflow-x:auto;
+    margin-bottom:20px;
+  }
+  .article-body pre code{
+    background:none;
+    padding:0;
+    color:var(--paper);
+  }
+  .article-body a{
+    color:var(--orange);
+    border-bottom:1px solid var(--orange);
+  }
+
+  .gallery-section{
+    margin-top:40px;
+    padding-top:28px;
+    border-top:1px solid var(--line-strong);
+  }
+  .gallery-label{
+    font-size:11px;
+    color:var(--grey);
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin-bottom:16px;
+  }
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(240px, 1fr));
+    gap:16px;
+  }
+  .gallery-grid img{
+    width:100%;
+    height:210px;
+    object-fit:cover;
+    border:1px solid var(--line-strong);
+    display:block;
+  }
+
+  footer{
+    position:relative; z-index:1;
+    padding:22px 28px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-size:11px; color:var(--grey); letter-spacing:0.04em;
+    border-top:1px solid var(--line-strong);
+  }
+</style>
+</head>
+<body>
+<div class="blueprint"></div>
+<header>
+  <a class="mark" href="index.html">C<span>.</span>SIDIROPOULOS</a>
+  <a class="back-link" href="index.html#projects">← Back to Projects</a>
+</header>
+
+<main>
+  <div class="article-meta" id="article-meta">PROJECT</div>
+  <h1 id="article-title">Loading...</h1>
+  <div class="article-tags" id="article-tags"></div>
+  <p class="article-summary" id="article-summary"></p>
+  <div class="article-links" id="article-links"></div>
+  <div id="article-media"></div>
+  <div class="article-body" id="article-body"></div>
+  <div id="article-gallery"></div>
+</main>
+
+<footer>
+  <div>© 2026 CHARALAMPOS SIDIROPOULOS</div>
+  <div>CS STUDENT — UNIVERSITY OF CRETE</div>
+</footer>
+
+<script>
+  (function loadArticle(){
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+
+    const metaEl = document.getElementById('article-meta');
+    const titleEl = document.getElementById('article-title');
+    const tagsEl = document.getElementById('article-tags');
+    const summaryEl = document.getElementById('article-summary');
+    const linksEl = document.getElementById('article-links');
+    const mediaEl = document.getElementById('article-media');
+    const bodyEl = document.getElementById('article-body');
+    const galleryEl = document.getElementById('article-gallery');
+
+    function esc(str){
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function safeUrl(url){
+      const s = String(url || '').trim();
+      if(/^https?:\/\//i.test(s) || s.startsWith('/')) return s;
+      return '';
+    }
+
+    function inlineMd(text){
+      let s = esc(text);
+      s = s.replace(/`([^`]+)`/g, '<code>$1</code>');
+      s = s.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      s = s.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+      return s;
+    }
+
+    function renderMarkdown(md){
+      const lines = String(md || '').replace(/\r\n/g, '\n').split('\n');
+      let html = '';
+      let inCode = false;
+      let codeBuf = [];
+      let inList = false;
+
+      for(const line of lines){
+        if(line.trim().startsWith('```')){
+          if(inList){ html += '</ul>'; inList = false; }
+          if(!inCode){
+            inCode = true;
+            codeBuf = [];
+          } else {
+            html += '<pre><code>' + esc(codeBuf.join('\n')) + '</code></pre>';
+            inCode = false;
+          }
+          continue;
+        }
+        if(inCode){ codeBuf.push(line); continue; }
+
+        if(/^\s*[-*]\s+/.test(line)){
+          if(!inList){ html += '<ul>'; inList = true; }
+          html += '<li>' + inlineMd(line.replace(/^\s*[-*]\s+/, '')) + '</li>';
+          continue;
+        }
+        if(inList){ html += '</ul>'; inList = false; }
+
+        if(line.startsWith('### ')){
+          html += '<h3>' + inlineMd(line.slice(4)) + '</h3>';
+        } else if(line.startsWith('## ')){
+          html += '<h2>' + inlineMd(line.slice(3)) + '</h2>';
+        } else if(line.startsWith('# ')){
+          html += '<h2>' + inlineMd(line.slice(2)) + '</h2>';
+        } else if(line.trim() !== ''){
+          html += '<p>' + inlineMd(line) + '</p>';
+        }
+      }
+      if(inList) html += '</ul>';
+      if(inCode) html += '<pre><code>' + esc(codeBuf.join('\n')) + '</code></pre>';
+      return html;
+    }
+
+    function getVideoEmbed(url){
+      const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if(yt) return `<div class="video-wrap"><iframe src="https://www.youtube.com/embed/${esc(yt[1])}" allowfullscreen loading="lazy"></iframe></div>`;
+      const vimeo = url.match(/vimeo\.com\/(\d+)/);
+      if(vimeo) return `<div class="video-wrap"><iframe src="https://player.vimeo.com/video/${esc(vimeo[1])}" allowfullscreen loading="lazy"></iframe></div>`;
+      if(/\.(mp4|webm|ogg)(\?.*)?$/i.test(url) || url.startsWith('/')){
+        return `<div class="video-wrap"><video controls src="${esc(url)}"></video></div>`;
+      }
+      return '';
+    }
+
+    function render(list){
+      const item = (id ? list.find(p => p.id === id) : list[0]) || null;
+      if(!item){
+        metaEl.textContent = '404 // NOT FOUND';
+        titleEl.textContent = 'Article not found';
+        summaryEl.textContent = 'This project article could not be found.';
+        return;
+      }
+
+      document.title = item.title + ' — CHARALAMPOS SIDIROPOULOS';
+      metaEl.textContent = `PROJECT ARTICLE // ${item.date || ''}`;
+      titleEl.textContent = item.title;
+      summaryEl.textContent = item.summary || '';
+
+      const tags = Array.isArray(item.tags) ? item.tags : (item.tag ? [item.tag] : []);
+      tagsEl.innerHTML = tags.map(t => `<span class="tag-pill">${esc(t)}</span>`).join('');
+
+      const links = Array.isArray(item.links) ? item.links : [];
+      linksEl.innerHTML = links
+        .filter(l => l && l.label && safeUrl(l.url))
+        .map(l => `<a class="social-btn" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`)
+        .join('');
+
+      let mediaHtml = '';
+      if(item.cover_image){
+        mediaHtml += `<div class="cover-wrap"><img src="${esc(item.cover_image)}" alt="${esc(item.title)}"></div>`;
+      }
+      if(item.video_url){
+        mediaHtml += getVideoEmbed(item.video_url);
+      }
+      if(item.video_file){
+        mediaHtml += `<div class="video-wrap"><video controls src="${esc(item.video_file)}"></video></div>`;
+      }
+      mediaEl.innerHTML = mediaHtml;
+
+      bodyEl.innerHTML = renderMarkdown(item.content || '');
+
+      const photos = Array.isArray(item.photos) ? item.photos.filter(Boolean) : [];
+      if(photos.length > 0){
+        galleryEl.innerHTML = `
+          <div class="gallery-section">
+            <div class="gallery-label">PHOTO GALLERY</div>
+            <div class="gallery-grid">
+              ${photos.map(src => `<img src="${esc(src)}" alt="${esc(item.title)}" loading="lazy">`).join('')}
+            </div>
+          </div>`;
+      } else {
+        galleryEl.innerHTML = '';
+      }
+    }
+
+    fetch('projects.json')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => {
+        const list = Array.isArray(data) ? data : (data && Array.isArray(data.projects) ? data.projects : []);
+        render(list);
+      })
+      .catch(() => render([]));
+  })();
+</script>
+</body>
+</html>

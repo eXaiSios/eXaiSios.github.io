@@ -60,20 +60,6 @@
     background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(11,11,12,0) 0%, var(--bg) 78%);
   }
 
-  /* ---------- cursor blob ---------- */
-  #blob{
-    position:fixed;
-    width:26px;height:26px;
-    border:2px solid var(--orange);
-    border-radius:50%;
-    pointer-events:none;
-    z-index:999;
-    transform:translate(-50%,-50%);
-    transition: width .18s ease, height .18s ease, border-color .18s ease, background .18s ease;
-    mix-blend-mode: difference;
-  }
-  @media (hover:none){ #blob{ display:none; } }
-
   section{ position:relative; z-index:1; }
 
   /* ---------- topbar ---------- */
@@ -173,7 +159,7 @@
   .marquee{
     display:flex;
     width:max-content;
-    animation:scroll 26s linear infinite;
+    animation:scroll 52s linear infinite;
   }
   .marquee:hover{ animation-play-state:paused; }
   @keyframes scroll{ from{ transform:translateX(0);} to{ transform:translateX(-50%);} }
@@ -211,25 +197,26 @@
   @media (max-width:820px){ .about-grid{ grid-template-columns:1fr; } }
   .about-text p{ margin-bottom:20px; color:#d6d2c5; max-width:60ch; }
   .about-text strong{ color:var(--paper); font-weight:700; }
-  .stat-block{
-    border:1px solid var(--line-strong);
-    padding:22px;
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:22px;
+  .about-photo-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:center;
   }
-  .stat{ border-left:2px solid var(--orange); padding-left:14px; }
-  .stat b{
-    font-family:'Archivo Black', sans-serif;
-    font-size:34px; display:block; color:var(--paper);
+  .about-photo{
+    width:min(340px, 80vw);
+    height:min(340px, 80vw);
+    border-radius:50%;
+    object-fit:cover;
+    object-position:center 35%;
+    border:2px solid var(--orange);
+    display:block;
   }
-  .stat span{ font-size:11px; color:var(--grey); letter-spacing:0.05em; text-transform:uppercase; }
 
   /* ---------- work ---------- */
   .work-list{ display:flex; flex-direction:column; }
   .work-item{
     display:grid;
-    grid-template-columns: 90px 1.3fr 1fr auto;
+    grid-template-columns: 90px 1.3fr 1fr 220px;
     align-items:center;
     gap:24px;
     padding:30px 18px;
@@ -257,6 +244,101 @@
   @media (max-width:760px){
     .work-item{ grid-template-columns:1fr; gap:10px; }
     .work-item .stack{ justify-content:flex-start; }
+  }
+
+  /* ---------- projects ---------- */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:20px;
+  }
+  @media (max-width:980px){ .projects-grid{ grid-template-columns:repeat(2, 1fr); } }
+  @media (max-width:620px){ .projects-grid{ grid-template-columns:1fr; } }
+  .project-card{
+    border:1px solid var(--line-strong);
+    background:rgba(11,11,12,0.85);
+    padding:26px 24px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    gap:20px;
+    cursor:pointer;
+    text-align:left;
+    color:inherit;
+    font:inherit;
+    transition:border-color .2s ease, transform .2s ease, background .2s ease;
+  }
+  .project-card:hover{
+    border-color:var(--orange);
+    background:rgba(236,232,222,0.03);
+    transform:translateY(-4px);
+  }
+  .project-card:nth-child(even):hover{
+    border-color:var(--blue);
+  }
+  .project-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:11px;
+    color:var(--grey);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+  }
+  .project-card h3{
+    font-family:'Archivo Black', sans-serif;
+    font-size:22px;
+    text-transform:uppercase;
+    line-height:1.1;
+    margin:10px 0 12px;
+    word-break:break-word;
+  }
+  .project-card p{
+    font-size:13px;
+    color:#c9c5b8;
+    line-height:1.55;
+  }
+  .project-foot{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+    padding-top:14px;
+    border-top:1px solid var(--line);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .project-lang{
+    border:1px solid var(--line-strong);
+    padding:4px 8px;
+    color:var(--grey);
+  }
+  .project-link{ color:var(--orange); }
+  .project-card:nth-child(even) .project-link{ color:#7b8cff; }
+
+  .projects-head-right{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn-brutal{
+    background:transparent;
+    color:var(--paper);
+    border:1px solid var(--line-strong);
+    padding:8px 14px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    cursor:pointer;
+    display:inline-block;
+    transition:border-color .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn-brutal:hover{
+    border-color:var(--orange);
+    color:var(--orange);
   }
 
   /* ---------- process ---------- */
@@ -350,7 +432,6 @@
 
 <div class="blueprint"></div>
 <canvas id="snow-canvas" aria-hidden="true"></canvas>
-<div id="blob"></div>
 <div id="konami-toast" role="status" aria-live="polite">
   <span class="badge">8-BIT</span>
   <span>KONAMI CODE UNLOCKED // HAPPY HOLIDAYS</span>
@@ -359,8 +440,9 @@
 <header>
   <div class="mark">C<span>.</span>SIDIROPOULOS</div>
   <nav>
-    <a href="#work">Skills</a>
     <a href="#about">About</a>
+    <a href="#work">Skills</a>
+    <a href="#projects">Projects</a>
     <a href="#process">Process</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -381,11 +463,17 @@
     <span class="line">TO BUILD<span class="accent">.</span></span>
   </h1>
   <p class="sub">I'm Charalampos Sidiropoulos, a Computer Science student at the CSD, University of Crete, in Heraklion. I want to become a researcher and programmer — I haven't worked in the field yet, but I'm eager to learn and open to suggestions.</p>
-  <div class="scroll-cue"><span class="arrow">↓</span> SCROLL — 04 SECTIONS BELOW</div>
+  <div class="scroll-cue"><span class="arrow">↓</span> SCROLL — 05 SECTIONS BELOW</div>
 </section>
 
 <div class="marquee-wrap">
   <div class="marquee">
+    <span>PYTHON</span><span>C</span><span>COMPUTER NETWORKS</span><span>RESEARCH</span><span>TEACHING</span>
+    <span>PYTHON</span><span>C</span><span>COMPUTER NETWORKS</span><span>RESEARCH</span><span>TEACHING</span>
+    <span>PYTHON</span><span>C</span><span>COMPUTER NETWORKS</span><span>RESEARCH</span><span>TEACHING</span>
+    <span>PYTHON</span><span>C</span><span>COMPUTER NETWORKS</span><span>RESEARCH</span><span>TEACHING</span>
+    <span>PYTHON</span><span>C</span><span>COMPUTER NETWORKS</span><span>RESEARCH</span><span>TEACHING</span>
+    <span>PYTHON</span><span>C</span><span>COMPUTER NETWORKS</span><span>RESEARCH</span><span>TEACHING</span>
     <span>PYTHON</span><span>C</span><span>COMPUTER NETWORKS</span><span>RESEARCH</span><span>TEACHING</span>
     <span>PYTHON</span><span>C</span><span>COMPUTER NETWORKS</span><span>RESEARCH</span><span>TEACHING</span>
   </div>
@@ -403,11 +491,8 @@
       <p>I also enjoy teaching — explaining an idea clearly is, for me, part of understanding it properly.</p>
       <p>Based in Heraklion, Crete.</p>
     </div>
-    <div class="stat-block">
-      <div class="stat"><b>CSD</b><span>University of Crete</span></div>
-      <div class="stat"><b>3</b><span>Core skills — Python, C, Networks</span></div>
-      <div class="stat"><b>0</b><span>Years professional experience — yet</span></div>
-      <div class="stat"><b>∞</b><span>Willingness to learn</span></div>
+    <div class="about-photo-wrap">
+      <img class="about-photo" src="IMG_20261001_175907_900.webp" alt="Charalampos Sidiropoulos">
     </div>
   </div>
 </section>
@@ -445,10 +530,18 @@
   </div>
 </section>
 
+<section class="section" id="projects">
+  <div class="section-head">
+    <h2 class="display">Projects</h2>
+    <div class="tag">03 / ARTICLES &amp; WRITE-UPS</div>
+  </div>
+  <div class="projects-grid" id="projects-grid"></div>
+</section>
+
 <section class="section" id="process">
   <div class="section-head">
     <h2 class="display">Approach</h2>
-    <div class="tag">03 / HOW I'M LEARNING</div>
+    <div class="tag">04 / HOW I'M LEARNING</div>
   </div>
   <div class="process">
     <div class="process-item">
@@ -472,7 +565,7 @@
 
 <section class="contact" id="contact">
   <div class="contact-inner">
-    <div class="tag">04 / GET IN TOUCH</div>
+    <div class="tag">05 / GET IN TOUCH</div>
     <h2 class="display"><a href="mailto:hello@noareyes.dev">contact@<br>exaisios.gr</a></h2>
     <div class="contact-meta">
       <div><span>Based in</span><p>Heraklion, Crete</p></div>
@@ -488,28 +581,6 @@
 </footer>
 
 <script>
-  // cursor blob follower
-  const blob = document.getElementById('blob');
-  let hasFine = window.matchMedia('(hover: hover)').matches;
-  if(hasFine){
-    window.addEventListener('mousemove', (e)=>{
-      blob.style.left = e.clientX + 'px';
-      blob.style.top = e.clientY + 'px';
-    });
-    document.querySelectorAll('a, .work-item, button').forEach(el=>{
-      el.addEventListener('mouseenter', ()=>{
-        blob.style.width = '52px';
-        blob.style.height = '52px';
-        blob.style.borderColor = '#2440ff';
-      });
-      el.addEventListener('mouseleave', ()=>{
-        blob.style.width = '26px';
-        blob.style.height = '26px';
-        blob.style.borderColor = '#ff4b1f';
-      });
-    });
-  }
-
   // ---------- holiday snowfall ----------
   (function initSnow(){
     const canvas = document.getElementById('snow-canvas');
@@ -681,6 +752,57 @@
         index = (index === 2 && key === 'arrowup') ? 2 : (key === SEQUENCE[0] ? 1 : 0);
       }
     });
+  })();
+  // ---------- project articles ----------
+  (function initProjectArticles(){
+    const DEFAULT_PROJECTS = [];
+
+    const grid = document.getElementById('projects-grid');
+    if(!grid) return;
+
+    function esc(str){
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderGrid(projects){
+      if(!projects || projects.length === 0){
+        grid.innerHTML = '<p style="color:var(--grey);">No articles published yet.</p>';
+        return;
+      }
+      grid.innerHTML = projects.map((p, i) => {
+        const num = String(i + 1).padStart(2, '0');
+        const tags = Array.isArray(p.tags) ? p.tags : (p.tag ? [p.tag] : ['Project']);
+        const tagHtml = tags.slice(0, 3).map(t => `<span class="project-lang">${esc(t)}</span>`).join('');
+        const coverHtml = p.cover_image
+          ? `<img src="${esc(p.cover_image)}" alt="${esc(p.title)}" style="width:100%;height:160px;object-fit:cover;border:1px solid var(--line);margin-bottom:14px;display:block;">`
+          : '';
+        return `
+          <a class="project-card" href="project.html?id=${encodeURIComponent(p.id)}">
+            <div>
+              ${coverHtml}
+              <div class="project-top"><span>${num} / ARTICLE</span><span>${esc(p.date || '')}</span></div>
+              <h3>${esc(p.title)}</h3>
+              <p>${esc(p.summary)}</p>
+            </div>
+            <div class="project-foot">
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">${tagHtml}</div>
+              <span class="project-link">Read Article →</span>
+            </div>
+          </a>`;
+      }).join('');
+    }
+
+    fetch('projects.json')
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(data => {
+        const list = Array.isArray(data) ? data : (data && Array.isArray(data.projects) ? data.projects : DEFAULT_PROJECTS);
+        renderGrid(list);
+      })
+      .catch(() => renderGrid(DEFAULT_PROJECTS));
   })();
 </script>
 
