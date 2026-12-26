@@ -245,7 +245,7 @@
   .work-list{ display:flex; flex-direction:column; }
   .work-item{
     display:grid;
-    grid-template-columns: 90px 1.3fr 1fr 220px;
+    grid-template-columns: 90px 1.2fr 1fr;
     align-items:center;
     gap:24px;
     padding:30px 18px;
@@ -261,18 +261,11 @@
     font-size:clamp(20px,3vw,32px);
     text-transform:uppercase;
   }
-  .work-item .desc{ color:var(--grey); font-size:13px; max-width:38ch; }
-  .work-item .stack{ display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
-  .work-item .stack span{
-    border:1px solid var(--line-strong);
-    font-size:10px; letter-spacing:0.05em; text-transform:uppercase;
-    padding:5px 9px; color:var(--grey);
-  }
+  .work-item .desc{ color:var(--grey); font-size:13px; max-width:48ch; }
   .work-item:nth-child(odd):hover .idx{ color:var(--orange); }
   .work-item:nth-child(even):hover .idx{ color:var(--blue); }
   @media (max-width:760px){
     .work-item{ grid-template-columns:1fr; gap:10px; }
-    .work-item .stack{ justify-content:flex-start; }
   }
 
   /* ---------- projects ---------- */
@@ -510,7 +503,6 @@
 <section class="section" id="about">
   <div class="section-head">
     <h2 class="display">About</h2>
-    <div class="tag">01 / SELF</div>
   </div>
   <div class="about-grid">
     <div class="about-text">
@@ -528,32 +520,27 @@
 <section class="section" id="work">
   <div class="section-head">
     <h2 class="display">Skills</h2>
-    <div class="tag">02 / WHAT I KNOW SO FAR</div>
   </div>
   <div class="work-list">
     <div class="work-item">
       <div class="idx">01</div>
       <h3>PYTHON</h3>
       <div class="desc">Core language for coursework and personal projects — the tool I reach for first.</div>
-      <div class="stack"><span>Python</span></div>
     </div>
     <div class="work-item">
       <div class="idx">02</div>
       <h3>C</h3>
       <div class="desc">Lower-level programming — closer to the machine, useful for understanding how things actually work.</div>
-      <div class="stack"><span>C</span></div>
     </div>
     <div class="work-item">
       <div class="idx">03</div>
       <h3>COMPUTER NETWORKS</h3>
       <div class="desc">Understanding how systems talk to each other — a growing interest alongside my CS coursework.</div>
-      <div class="stack"><span>Networking</span></div>
     </div>
     <div class="work-item">
       <div class="idx">04</div>
       <h3>TEACHING</h3>
       <div class="desc">I enjoy explaining ideas to others — it sharpens my own understanding and it's something I'd like to keep doing.</div>
-      <div class="stack"><span>Mentoring</span><span>Communication</span></div>
     </div>
   </div>
 </section>
@@ -561,7 +548,6 @@
 <section class="section" id="projects">
   <div class="section-head">
     <h2 class="display">Projects</h2>
-    <div class="tag">03 / ARTICLES &amp; WRITE-UPS</div>
   </div>
   <div class="projects-grid" id="projects-grid"></div>
 </section>
@@ -569,7 +555,6 @@
 <section class="section" id="process">
   <div class="section-head">
     <h2 class="display">Approach</h2>
-    <div class="tag">04 / HOW I'M LEARNING</div>
   </div>
   <div class="process">
     <div class="process-item">
@@ -593,7 +578,6 @@
 
 <section class="contact" id="contact">
   <div class="contact-inner">
-    <div class="tag">05 / GET IN TOUCH</div>
     <h2 class="display"><a href="mailto:hello@noareyes.dev">contact@<br>exaisios.gr</a></h2>
     <div class="contact-meta">
       <div><span>Based in</span><p>Heraklion, Crete</p></div>
